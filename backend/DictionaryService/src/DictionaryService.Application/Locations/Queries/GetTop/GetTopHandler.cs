@@ -45,7 +45,10 @@ public class GetTopHandler : IQueryHandler<GetTopResponse>
                 Address = addressDto
             });
 
-        var response = new GetTopResponse() { Locations = dto.ToList() };
+        var response = new GetTopResponse()
+        {
+            Locations = dto.ToList(),
+        };
 
         return response;
     }

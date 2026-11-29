@@ -104,7 +104,9 @@ public class PositionController : ControllerBase
 
         if (result.IsSuccess)
         {
-            logger.LogInformation("Должности успешно получены. Cursor: {Cursor}, PageSize: {PageSize}, DepartmentId: {DepartmentId}", cursor, pageSize, departmentId);
+            logger.LogInformation(
+                "Должности успешно получены. Cursor: {Cursor}, PageSize: {PageSize}, DepartmentId: {DepartmentId}",
+                cursor, pageSize, departmentId);
         }
         else
         {

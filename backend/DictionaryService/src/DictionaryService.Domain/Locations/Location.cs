@@ -53,4 +53,14 @@ public class Location
         IsActive = false;
         DeletedAt = DateTime.UtcNow;
     }
+
+    public void Update(
+        Name name,
+        Address address,
+        string timezone)
+    {
+        Name = name;
+        Address = address;
+        Timezone = timezone;
+    }
 }

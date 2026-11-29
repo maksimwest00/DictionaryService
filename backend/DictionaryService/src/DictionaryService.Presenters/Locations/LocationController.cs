@@ -1,11 +1,13 @@
 ﻿using DictionaryService.Application.Locations.Commands.CreateLocation;
 using DictionaryService.Application.Locations.Commands.DeleteLocation;
+using DictionaryService.Application.Locations.Commands.UpdateLocation;
 using DictionaryService.Application.Locations.Queries.GetLocationById;
 using DictionaryService.Application.Locations.Queries.GetLocationsByFilters;
 using DictionaryService.Contracts.Locations.CreateLocation;
 using DictionaryService.Contracts.Locations.GetLocationById;
 using DictionaryService.Contracts.Locations.GetLocationsByFilters;
 using DictionaryService.Contracts.Locations.GetTop;
+using DictionaryService.Contracts.Locations.UpdateLocation;
 using DictionaryService.Contracts.Shared;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -39,31 +41,6 @@ public class LocationController : ControllerBase
         }
 
         return createResult.IsFailure ? createResult.Error.ToResponse() : Ok(Envelope.Ok(createResult.Value));
-    }
-
-    [HttpDelete("{id:Guid}")]
-    public async Task<IActionResult> DeleteAsync(
-        [FromRoute] Guid id,
-        [FromServices] ILogger<LocationController> logger,
-        [FromServices] ICommandHandler<DeleteLocationCommand> handler,
-        CancellationToken cancellationToken)
-    {
-        var command = new DeleteLocationCommand(id);
-
-        var deleteResult = await handler.HandleAsync(command, cancellationToken);
-
-        if (deleteResult.IsSuccess)
-        {
-            logger.LogInformation("Локация успешно удалена id: {id}", command.Id);
-        }
-        else
-        {
-            logger.LogInformation(
-                "Ошибка удаления локации: {ErrorMessage}",
-                string.Join(',', deleteResult.Error.Messages));
-        }
-
-        return deleteResult.IsFailure ? deleteResult.Error.ToResponse() : Ok(Envelope.Ok());
     }
 
     [HttpGet("{id:Guid}")]
@@ -134,5 +111,56 @@ public class LocationController : ControllerBase
         }
 
         return result.IsFailure ? result.Error.ToResponse() : Ok(Envelope.Ok(result.Value));
+    }
+
+    [HttpPatch("{id:Guid}")]
+    public async Task<IActionResult> UpdateAsync(
+        [FromRoute] Guid id,
+        [FromBody] UpdateLocationRequest request,
+        [FromServices] ILogger<LocationController> logger,
+        [FromServices] ICommandHandler<Guid, UpdateLocationCommand> handler,
+        CancellationToken cancellationToken)
+    {
+        var command = new UpdateLocationCommand(id, request);
+
+        var updateResult = await handler.HandleAsync(command, cancellationToken);
+
+        if (updateResult.IsSuccess)
+        {
+            logger.LogInformation("Локация успешно обновлена id: {id}", command.Id);
+        }
+        else
+        {
+            logger.LogInformation(
+                "Ошибка обновления локации: {ErrorMessage}",
+                string.Join(',', updateResult.Error.Messages));
+        }
+
+        return updateResult.IsFailure ? updateResult.Error.ToResponse() : Ok(Envelope.Ok(updateResult.Value));
+    }
+
+    [HttpDelete("{id:Guid}")]
+    public async Task<IActionResult> DeleteAsync(
+        [FromRoute] Guid id,
+        [FromServices] ILogger<LocationController> logger,
+        [FromServices] ICommandHandler<DeleteLocationCommand> handler,
+        CancellationToken cancellationToken)
+    {
+        var command = new DeleteLocationCommand(id);
+
+        var deleteResult = await handler.HandleAsync(command, cancellationToken);
+
+        if (deleteResult.IsSuccess)
+        {
+            logger.LogInformation("Локация успешно удалена id: {id}", command.Id);
+        }
+        else
+        {
+            logger.LogInformation(
+                "Ошибка удаления локации: {ErrorMessage}",
+                string.Join(',', deleteResult.Error.Messages));
+        }
+
+        return deleteResult.IsFailure ? deleteResult.Error.ToResponse() : Ok(Envelope.Ok());
     }
 }

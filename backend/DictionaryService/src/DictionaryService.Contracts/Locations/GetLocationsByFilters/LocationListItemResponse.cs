@@ -3,16 +3,18 @@
 public record LocationListItemResponse
 {
     public Guid Id { get; init; }
-    public string Name { get; init; }
+
+    public string Name { get; init; } = string.Empty;
+
     public DateTime CreatedAt { get; init; }
+
     public int DepartmentCount { get; init; }
-    public AddressDto Address { get; set; }
+
+    public AddressDto Address { get; init; } = null!;
 }
 
-public record AddressDto
-{
-    public string City { get; init; }
-    public string Street { get; init; }
-    public string Building { get; init; }
-    public string RoomNumber { get; init; }
-}
+public record AddressDto(
+    string City,
+    string Street,
+    string Building,
+    string RoomNumber);

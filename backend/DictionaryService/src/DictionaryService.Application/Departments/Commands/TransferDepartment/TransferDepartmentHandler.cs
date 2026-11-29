@@ -1,10 +1,10 @@
 using CSharpFunctionalExtensions;
-using DictionaryService.Application.Validation.ValidationExtensions;
 using DictionaryService.Contracts.Departments.TransferDepartment;
 using DictionaryService.Domain.Departments;
 using FluentValidation;
 using Shared.Core.Abstractions;
 using Shared.Core.Database;
+using Shared.Core.Validation.ValidationExtensions;
 using Shared.Kernel;
 
 namespace DictionaryService.Application.Departments.Commands.TransferDepartment;

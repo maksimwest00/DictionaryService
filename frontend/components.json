@@ -14,8 +14,8 @@
   "rtl": false,
   "aliases": {
     "components": "@/shared/ui",
-    "utils": "@/shared/lib/cn",
-    "ui": "@/shared/ui",
+    "utils": "cn",
+    "ui": "@/shared/ui/shadcn",
     "lib": "@/shared/lib",
     "hooks": "@/shared/lib/hooks"
   },

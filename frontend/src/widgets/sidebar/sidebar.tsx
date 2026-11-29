@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { NAV_ITEMS, type NavItem } from "@/widgets/sidebar/config";
+import { NAV_ITEMS, type NavItem } from "./config";
 import {
   Sidebar,
   SidebarContent,
@@ -12,7 +12,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
   useSidebar,
-} from "@/shared/ui/sidebar";
+} from "@/shared/ui/shadcn/sidebar";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";

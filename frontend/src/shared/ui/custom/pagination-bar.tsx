@@ -8,7 +8,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@/shared/ui/pagination";
+} from "@/shared/ui/shadcn/pagination";
 
 type PaginationBarProps = {
   page: number;

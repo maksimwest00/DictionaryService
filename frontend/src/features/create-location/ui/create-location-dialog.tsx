@@ -5,7 +5,7 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2Icon } from "lucide-react";
 
-import { Button } from "@/shared/ui/button";
+import { Button } from "@/shared/ui/shadcn/button";
 import {
   Dialog,
   DialogContent,
@@ -14,20 +14,20 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/shared/ui/dialog";
-import { Input } from "@/shared/ui/input";
-import { Label } from "@/shared/ui/label";
+} from "@/shared/ui/shadcn/dialog";
+import { Input } from "@/shared/ui/shadcn/input";
+import { Label } from "@/shared/ui/shadcn/label";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/shared/ui/select";
+} from "@/shared/ui/shadcn/select";
 import {
   createLocationFormSchema,
   type CreateLocationFormValues,
-} from "@/entities/location/schemas";
+} from "@/entities/location";
 import { useCreateLocation } from "../model/use-create-location";
 
 const TIMEZONES = [

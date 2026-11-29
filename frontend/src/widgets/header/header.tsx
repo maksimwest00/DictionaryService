@@ -1,7 +1,7 @@
 "use client";
 
-import { Separator } from "@/shared/ui/separator";
-import { SidebarTrigger } from "@/shared/ui/sidebar";
+import { Separator } from "@/shared/ui/shadcn/separator";
+import { SidebarTrigger } from "@/shared/ui/shadcn/sidebar";
 
 export default function Header() {
   return (

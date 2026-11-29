@@ -23,4 +23,8 @@ export const locationsApi = {
   createLocation: (request: CreateLocationRequest): Promise<string> => {
     return apiClient.post<string>("/locations", request);
   },
+
+  deleteLocation: (id: string): Promise<string> => {
+    return apiClient.delete<string>(`/locations/${id}`);
+  },
 };

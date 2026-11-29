@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { locationsApi } from "@/entities/location/api";
-import type { CreateLocationFormValues } from "@/entities/location/schemas";
-import { locationQueries } from "@/entities/location/queries";
+import { locationsApi } from "@/entities/location";
+import type { CreateLocationFormValues } from "@/entities/location";
 import { handleFormError } from "@/shared/lib/handle-form-error";
 import { LOCATION_ERROR_FIELD_MAP } from "../error-field-map";
 import { UseFormSetError } from "react-hook-form";
+import { QUERY_KEYS } from "@/entities/location/query-keys";
 
 export function useCreateLocation(options?: {
   onSuccess?: () => void;
@@ -18,7 +18,7 @@ export function useCreateLocation(options?: {
       locationsApi.createLocation(values),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: locationQueries.list().queryKey.slice(0, 2),
+        queryKey: [QUERY_KEYS.LOCATIONS],
       });
       toast.success("Локация создана");
       options?.onSuccess?.();

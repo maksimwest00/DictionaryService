@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import LocationsClient from "./locations-client";
+import { LocationsList } from "@/features/locations-list";
+import { CreateLocationDialog } from "@/features/create-location";
 
 export const metadata: Metadata = {
   title: "Локации",
@@ -7,5 +8,19 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LocationsClient />;
+  return (
+    <main className="flex flex-col gap-6">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-2xl font-semibold">Локации</h1>
+          <p className="text-sm text-gray-500">
+            Список доступных локаций: города, регионы и страны.
+          </p>
+        </div>
+        <CreateLocationDialog />
+      </div>
+
+      <LocationsList />
+    </main>
+  );
 }

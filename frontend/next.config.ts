@@ -14,10 +14,11 @@ const nextConfig: NextConfig = {
     },
   },
   async rewrites() {
+    const apiTarget = process.env.API_PROXY_TARGET ?? "http://localhost:5202";
     return [
       {
         source: '/api/:path*',
-        destination: 'http://localhost:5202/api/:path*',
+        destination: `${apiTarget}/api/:path*`,
       },
     ];
   },

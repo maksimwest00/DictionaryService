@@ -1,10 +1,10 @@
 "use client";
 
-import { SidebarInset, SidebarProvider } from "@/shared/ui/sidebar";
-import { cn } from "@/shared/lib/cn";
-import Header from "@/widgets/header/header";
-import SideBar from "@/widgets/sidebar/sidebar";
-import { Toaster } from "@/shared/ui/sonner";
+import { SidebarInset, SidebarProvider } from "@/shared/ui/shadcn/sidebar";
+import { cn } from "cn";
+import { Header } from "@/widgets/header";
+import { SideBar } from "@/widgets/sidebar";
+import { Toaster } from "@/shared/ui/shadcn/sonner";
 
 type AppShellProps = {
   children: React.ReactNode;

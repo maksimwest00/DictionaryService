@@ -28,7 +28,7 @@ public class CreateDepartmentTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateDepartmentRequest request = new(
-            "Подразделение",
+            "РџРѕРґСЂР°Р·РґРµР»РµРЅРёРµ",
             "ppp",
             null,
             [locationId]);
@@ -139,7 +139,7 @@ public class CreateDepartmentTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateDepartmentRequest request = new(
-            "Подразделение",
+            "РџРѕРґСЂР°Р·РґРµР»РµРЅРёРµ",
             "",
             null,
             [locationId]);
@@ -164,7 +164,7 @@ public class CreateDepartmentTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateDepartmentRequest request = new(
-            "Подразделение",
+            "РџРѕРґСЂР°Р·РґРµР»РµРЅРёРµ",
             "ab",
             null,
             [locationId]);
@@ -189,7 +189,7 @@ public class CreateDepartmentTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateDepartmentRequest request = new(
-            "Подразделение",
+            "РџРѕРґСЂР°Р·РґРµР»РµРЅРёРµ",
             new string('a', 151),
             null,
             [locationId]);
@@ -214,8 +214,8 @@ public class CreateDepartmentTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateDepartmentRequest request = new(
-            "Подразделение",
-            "ппп",
+            "РџРѕРґСЂР°Р·РґРµР»РµРЅРёРµ",
+            "РїРїРї",
             null,
             [locationId]);
 
@@ -239,7 +239,7 @@ public class CreateDepartmentTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateDepartmentRequest request = new(
-            "Подразделение",
+            "РџРѕРґСЂР°Р·РґРµР»РµРЅРёРµ",
             "ppp123",
             null,
             [locationId]);
@@ -263,7 +263,7 @@ public class CreateDepartmentTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateDepartmentRequest request = new(
-            "Подразделение",
+            "РџРѕРґСЂР°Р·РґРµР»РµРЅРёРµ",
             "ppp",
             null,
             []);
@@ -288,7 +288,7 @@ public class CreateDepartmentTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateDepartmentRequest request = new(
-            "Подразделение",
+            "РџРѕРґСЂР°Р·РґРµР»РµРЅРёРµ",
             "ppp",
             null,
             [locationId, locationId]);
@@ -312,7 +312,7 @@ public class CreateDepartmentTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateDepartmentRequest request = new(
-            "Подразделение",
+            "РџРѕРґСЂР°Р·РґРµР»РµРЅРёРµ",
             "ppp",
             null,
             [Guid.NewGuid()]);
@@ -337,7 +337,7 @@ public class CreateDepartmentTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateDepartmentRequest request = new(
-            "Подразделение",
+            "РџРѕРґСЂР°Р·РґРµР»РµРЅРёРµ",
             "ppp",
             Guid.NewGuid(),
             [locationId]);
@@ -355,12 +355,12 @@ public class CreateDepartmentTests : DictionaryBaseTests
         await ExecuteInDb(async db =>
         {
             Location location = new(
-                Name.Create("Локация").Value,
+                Name.Create("Р›РѕРєР°С†РёСЏ").Value,
                 Address.Create(
-                    "Город",
-                    "Улица",
-                    "Дом",
-                    "Номер квартиры").Value,
+                    "Р“РѕСЂРѕРґ",
+                    "РЈР»РёС†Р°",
+                    "Р”РѕРј",
+                    "РќРѕРјРµСЂ РєРІР°СЂС‚РёСЂС‹").Value,
                 "TimeZone");
 
             db.Locations.Add(location);

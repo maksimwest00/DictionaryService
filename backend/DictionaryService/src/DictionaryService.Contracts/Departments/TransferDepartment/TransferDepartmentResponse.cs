@@ -1,4 +1,4 @@
-﻿namespace DictionaryService.Contracts.Departments.TransferDepartment;
+namespace DictionaryService.Contracts.Departments.TransferDepartment;
 
 public record TransferDepartmentResponse(
     Guid Id,

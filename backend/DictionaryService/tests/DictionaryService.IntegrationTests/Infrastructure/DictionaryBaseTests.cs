@@ -62,17 +62,17 @@ public class DictionaryBaseTests : IClassFixture<DictionaryTestWebFactory>, IAsy
         await action(dbContext);
     }
 
-    protected async Task<Guid> CreateLocationDb(string name = "Локация")
+    protected async Task<Guid> CreateLocationDb(string name = "Р›РѕРєР°С†РёСЏ")
     {
         return await ExecuteInDb(async db =>
         {
             Location location = new(
                 Name.Create(name).Value,
                 Address.Create(
-                    "Город",
-                    "Улица",
-                    "Дом",
-                    "Номер квартиры").Value,
+                    "Р“РѕСЂРѕРґ",
+                    "РЈР»РёС†Р°",
+                    "Р”РѕРј",
+                    "РќРѕРјРµСЂ РєРІР°СЂС‚РёСЂС‹").Value,
                 "TimeZone");
 
             db.Locations.Add(location);
@@ -82,7 +82,7 @@ public class DictionaryBaseTests : IClassFixture<DictionaryTestWebFactory>, IAsy
         });
     }
 
-    protected async Task<Guid> CreateDepartmentDb(Guid locationId, string name = "Подразделение", string identifier = "ppp")
+    protected async Task<Guid> CreateDepartmentDb(Guid locationId, string name = "РџРѕРґСЂР°Р·РґРµР»РµРЅРёРµ", string identifier = "ppp")
     {
         return await ExecuteInDb(async db =>
         {
@@ -119,7 +119,7 @@ public class DictionaryBaseTests : IClassFixture<DictionaryTestWebFactory>, IAsy
         response.EnsureSuccessStatusCode();
     }
 
-    protected async Task<Guid> CreatePosition(string name = "Должность", string description = "Описание")
+    protected async Task<Guid> CreatePosition(string name = "Р”РѕР»Р¶РЅРѕСЃС‚СЊ", string description = "РћРїРёСЃР°РЅРёРµ")
     {
         return await ExecuteInDb(async db =>
         {

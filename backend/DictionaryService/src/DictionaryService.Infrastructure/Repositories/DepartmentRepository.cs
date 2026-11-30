@@ -212,7 +212,7 @@ public class DepartmentRepository : IDepartmentRepository
 
         var cond = await connection.ExecuteScalarAsync<int>(
             """
-                -- получаем путь двигаемого департамента
+                -- получаем путь движущегося департамента
                 WITH parent AS (
                     SELECT path
                     FROM departments

@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+using CSharpFunctionalExtensions;
 using DictionaryService.Domain.Locations;
 using Shared.Core.Abstractions;
 using Shared.Core.Database;

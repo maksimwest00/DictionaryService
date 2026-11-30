@@ -1,4 +1,4 @@
-﻿namespace DictionaryService.Contracts.Departments;
+namespace DictionaryService.Contracts.Departments;
 
 public record CreateDepartmentRequest(
     string Name,

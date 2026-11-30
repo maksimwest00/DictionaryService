@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 
 namespace DictionaryService.Application.Locations.Queries.GetLocationsByFilters;
 

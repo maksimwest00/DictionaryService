@@ -5,22 +5,23 @@ using DictionaryService.Application.Database;
 using DictionaryService.Contracts.Positions;
 using DictionaryService.Contracts.Shared;
 using FluentValidation;
+using FluentValidation.Results;
 using Shared.Core.Abstractions;
 using Shared.Core.Validation.ValidationExtensions;
 using Shared.Kernel;
 
 namespace DictionaryService.Application.Positions.Queries.GetPositions;
 
-public class GetPositionsHandler : IQueryHandler<CursorResult<PositionListItemResponse>, GetPositionsQuery>
+public class GetPositionsHandler : IQueryHandler<PagedResult<PositionListItemResponse>, GetPositionsQuery>
 {
-    private static readonly IReadOnlyDictionary<string, string> SortColumns =
+    private static readonly Dictionary<string, string> _sortColumns =
         new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
             ["name"] = "name",
             ["created_at"] = "created_at",
         };
 
-    private static readonly IReadOnlyDictionary<string, string> SortDirections =
+    private static readonly Dictionary<string, string> _sortDirections =
         new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
             ["asc"] = "ASC",
@@ -38,11 +39,11 @@ public class GetPositionsHandler : IQueryHandler<CursorResult<PositionListItemRe
         _readDbConnectionFactory = readDbConnectionFactory;
     }
 
-    public async Task<Result<CursorResult<PositionListItemResponse>, Error>> HandleAsync(
+    public async Task<Result<PagedResult<PositionListItemResponse>, Error>> HandleAsync(
         GetPositionsQuery query,
         CancellationToken cancellationToken)
     {
-        var validationResult =
+        ValidationResult? validationResult =
             await _validator.ValidateAsync(query, cancellationToken);
 
         if (!validationResult.IsValid)
@@ -56,7 +57,7 @@ public class GetPositionsHandler : IQueryHandler<CursorResult<PositionListItemRe
         var conditions = new List<string>();
         var parameters = new DynamicParameters();
 
-        conditions.Add("is_active = true");
+        conditions.Add("p.is_active = true");
 
         if (query.DepartmentId.HasValue)
         {
@@ -68,64 +69,68 @@ public class GetPositionsHandler : IQueryHandler<CursorResult<PositionListItemRe
             ? "WHERE " + string.Join(" AND ", conditions)
             : string.Empty;
 
-        string orderByClause = "ORDER BY p.created_at ASC, p.id";
+        parameters.Add("@pageSize", query.PageSize);
+        parameters.Add("@offset", (query.Page - 1) * query.PageSize);
 
-        int pageSize = query.PageSize;
-        int fetchSize = pageSize + 1;
-        string cursorSql = string.Empty;
+        string sortColumn = _sortColumns.TryGetValue(query.SortBy ?? string.Empty, out string? col)
+            ? col
+            : "created_at";
 
-        if (!string.IsNullOrWhiteSpace(query.Cursor))
-        {
-            var cursorParts = query.Cursor.Split('|');
-            if (cursorParts.Length == 2)
-            {
-                var cursorCreatedAt = DateTime.Parse(cursorParts[0]);
-                var cursorId = Guid.Parse(cursorParts[1]);
-                cursorSql = "AND (p.created_at > @cursorCreatedAt OR (p.created_at = @cursorCreatedAt AND p.id > @cursorId))";
-                parameters.Add("@cursorCreatedAt", cursorCreatedAt);
-                parameters.Add("@cursorId", cursorId);
-            }
-        }
+        string sortDir = _sortDirections.TryGetValue(query.SortDir ?? string.Empty, out string? dir)
+            ? dir
+            : "DESC";
 
-        string sql = $"""
-                     SELECT p.id
-                            ,p.name
-                            ,p.description
-                            ,p.created_at as CreatedAt
-                            ,p.updated_at as UpdatedAt
-                            ,p.is_active as IsActive
-                            ,(SELECT COUNT(*) FROM department_positions dp WHERE dp.position_id = p.id) as DepartmentCount
-                     FROM positions p
-                     {whereClause}
-                     {cursorSql}
-                     {orderByClause}
-                     LIMIT @fetchSize
-                     """;
+        string orderByClause = $"ORDER BY {sortColumn} {sortDir}";
 
-        parameters.Add("@fetchSize", fetchSize);
+        string cte = $"""
+                             WITH filtered AS (
+                                 SELECT p.id,
+                                        p.name,
+                                        p.description,
+                                        p.created_at,
+                                        p.updated_at,
+                                        p.is_active,
+                                        (SELECT COUNT(*) FROM department_positions dp WHERE dp.position_id = p.id) as department_count
+                                 FROM positions AS p
+                                 {whereClause}
+                             )
+                            """;
+
+        long totalCount = await connection.ExecuteScalarAsync<long>(
+            $"""
+                {cte}
+                
+                SELECT COUNT(*) AS total_count
+                FROM filtered;
+             """, parameters);
 
         var positions =
             await connection.QueryAsync<PositionListItemResponse>(
-                sql,
+                $"""
+                        {cte}
+                        
+                        SELECT  id,
+                                name,
+                                description,
+                                created_at as CreatedAt,
+                                updated_at as UpdatedAt,
+                                is_active as IsActive,
+                                department_count as DepartmentCount
+                        FROM filtered
+                        {orderByClause}
+                        LIMIT @pageSize
+                        OFFSET @offset;
+                    """,
                 param: parameters);
 
-        var positionList = positions.ToList();
-
-        string? nextCursor = null;
-
-        if (positionList.Count > pageSize)
+        var response = new PagedResult<PositionListItemResponse>
         {
-            positionList = positionList.Take(pageSize).ToList();
-            var lastPosition = positionList.Last();
-            nextCursor = $"{lastPosition.CreatedAt:o}|{lastPosition.Id}";
-        }
-
-        var cursorResult = new CursorResult<PositionListItemResponse>()
-        {
-            Data = positionList,
-            NextCursor = nextCursor
+            Data = positions.ToList(),
+            PageNumber = query.Page,
+            PageSize = query.PageSize,
+            TotalCount = totalCount,
         };
 
-        return cursorResult;
+        return response;
     }
 }

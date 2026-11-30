@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+using CSharpFunctionalExtensions;
 using DictionaryService.Application.Positions;
 using DictionaryService.Domain.Positions;
 using Microsoft.EntityFrameworkCore;

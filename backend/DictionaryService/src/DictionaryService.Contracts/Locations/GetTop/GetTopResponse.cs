@@ -1,4 +1,4 @@
-﻿namespace DictionaryService.Contracts.Locations.GetTop;
+namespace DictionaryService.Contracts.Locations.GetTop;
 
 public record GetTopResponse
 {

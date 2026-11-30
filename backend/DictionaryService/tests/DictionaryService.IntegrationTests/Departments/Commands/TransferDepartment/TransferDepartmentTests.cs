@@ -446,7 +446,7 @@ public class TransferDepartmentTests : DictionaryBaseTests
         });
         CancellationToken cancellationToken = CancellationToken.None;
 
-        // Act - параллельно перемещаем один и тот же отдел в разных родителей
+        // Act - параллельно перемещаем один и тот же отдел в разных родителях
         using var client1 = this.CreateClient();
         using var client2 = this.CreateClient();
 
@@ -524,7 +524,7 @@ public class TransferDepartmentTests : DictionaryBaseTests
         Guid newRootId = await CreateDepartmentDb(locationId, "NewRoot", "newroot");
         CancellationToken cancellationToken = CancellationToken.None;
 
-        // Act - параллельно перемещаем родителя в новый корень и ребенка в корень
+        // Act - параллельно перемещаем родителя в новый корень и ребёнка в корень
         using var client1 = this.CreateClient();
         using var client2 = this.CreateClient();
 
@@ -633,7 +633,7 @@ public class TransferDepartmentTests : DictionaryBaseTests
             Department childBAfter = await db.Departments
                 .FirstAsync(d => d.Id == childBId, cancellationToken);
 
-            // Оба ребенка должны быть в новом родителе (если оба запроса успешны)
+            // Оба ребёнка должны быть в новом родителе (если оба запроса успешны)
             // или только один (если второй конфликт)
             if (successCount == 2)
             {
@@ -642,7 +642,7 @@ public class TransferDepartmentTests : DictionaryBaseTests
             }
             else
             {
-                // Хотя бы один ребенок должен быть в новом родителе
+                // Хотя бы один ребёнок должен быть в новом родителе
                 Assert.True(
                     childAAfter.ParentId == newParentId || childBAfter.ParentId == newParentId,
                     "At least one child should be moved to new parent");

@@ -19,7 +19,7 @@ public class GetDepartmentsByFiltersTests : DictionaryBaseTests
     {
         // Arrange
         Guid locationId = await CreateLocationDb();
-        await CreateDepartmentDb(locationId, "Ïîäðàçäåëåíèå1", "aaa");
+        await CreateDepartmentDb(locationId, "ÐŸÐ¾Ð´Ñ€Ð°Ð·Ð´ÐµÐ»ÐµÐ½Ð¸Ðµ1", "aaa");
         CancellationToken cancellationToken = CancellationToken.None;
 
         // Act
@@ -44,15 +44,15 @@ public class GetDepartmentsByFiltersTests : DictionaryBaseTests
     {
         // Arrange
         Guid locationId = await CreateLocationDb();
-        await CreateDepartmentDb(locationId, "Ïîäðàçäåëåíèå1", "ppp");
-        await CreateDepartmentDb(locationId, "Ïîäðàçäåëåíèå2", "rrr");
+        await CreateDepartmentDb(locationId, "ÐŸÐ¾Ð´Ñ€Ð°Ð·Ð´ÐµÐ»ÐµÐ½Ð¸Ðµ1", "ppp");
+        await CreateDepartmentDb(locationId, "ÐŸÐ¾Ð´Ñ€Ð°Ð·Ð´ÐµÐ»ÐµÐ½Ð¸Ðµ2", "rrr");
         CancellationToken cancellationToken = CancellationToken.None;
 
         // Act
         using var client = this.CreateClient();
 
         using var response = await client.GetAsync(
-            "/api/departments?search=Ïîäðàçäåëåíèå1",
+            "/api/departments?search=ÐŸÐ¾Ð´Ñ€Ð°Ð·Ð´ÐµÐ»ÐµÐ½Ð¸Ðµ1",
             cancellationToken);
 
         var envelope = await response.Content.ReadFromJsonAsync<Envelope<PagedResult<DepartmentListItemResponse>>>(cancellationToken);
@@ -63,7 +63,7 @@ public class GetDepartmentsByFiltersTests : DictionaryBaseTests
         Assert.NotNull(envelope);
         Assert.NotNull(result);
         Assert.Single(result.Data);
-        Assert.Contains("Ïîäðàçäåëåíèå1", result.Data.First().Name);
+        Assert.Contains("ÐŸÐ¾Ð´Ñ€Ð°Ð·Ð´ÐµÐ»ÐµÐ½Ð¸Ðµ1", result.Data.First().Name);
     }
 
     [Fact]
@@ -74,7 +74,7 @@ public class GetDepartmentsByFiltersTests : DictionaryBaseTests
         char c = 'a';
         for (int i = 0; i < 5; i++)
         {
-            await CreateDepartmentDb(locationId, $"Ïîäðàçäåëåíèå{i + 1}", $"{c}aa");
+            await CreateDepartmentDb(locationId, $"ÐŸÐ¾Ð´Ñ€Ð°Ð·Ð´ÐµÐ»ÐµÐ½Ð¸Ðµ{i + 1}", $"{c}aa");
             c++;
         }
         CancellationToken cancellationToken = CancellationToken.None;
@@ -101,7 +101,7 @@ public class GetDepartmentsByFiltersTests : DictionaryBaseTests
     {
         // Arrange
         Guid locationId = await CreateLocationDb();
-        await CreateDepartmentDb(locationId, "Ïîäðàçäåëåíèå1", "ppp");
+        await CreateDepartmentDb(locationId, "ÐŸÐ¾Ð´Ñ€Ð°Ð·Ð´ÐµÐ»ÐµÐ½Ð¸Ðµ1", "ppp");
         CancellationToken cancellationToken = CancellationToken.None;
 
         // Act

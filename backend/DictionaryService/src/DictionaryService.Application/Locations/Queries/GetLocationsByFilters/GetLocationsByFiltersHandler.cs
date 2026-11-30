@@ -76,12 +76,12 @@ public class GetLocationsByFiltersHandler : IQueryHandler<PagedResult<LocationLi
                               && query.MinDepartmentCount > 0
             ? "HAVING COUNT(D.id) >= @minDepartmentCount" : string.Empty;
 
-        parameters.Add("@pageSize", query.PageSize);
-        parameters.Add("@offset", (query.Page - 1) * query.PageSize);
-
         string whereClause = conditions.Count > 0
             ? "WHERE " + string.Join(" AND ", conditions)
             : string.Empty;
+
+        parameters.Add("@pageSize", query.PageSize);
+        parameters.Add("@offset", (query.Page - 1) * query.PageSize);
 
         string sortColumn = _sortColumns.TryGetValue(query.SortBy ?? string.Empty, out string? col)
             ? col
@@ -99,6 +99,7 @@ public class GetLocationsByFiltersHandler : IQueryHandler<PagedResult<LocationLi
                                         L.name,
                                         L.created_at,
                                         COUNT(D.id) AS department_count,
+                                        L.timezone,
                                         L.city,
                                         L.street,
                                         L.building,
@@ -129,6 +130,7 @@ public class GetLocationsByFiltersHandler : IQueryHandler<PagedResult<LocationLi
                                 name,
                                 created_at,
                                 department_count,
+                                timezone,
                                 city,
                                 street,
                                 building,

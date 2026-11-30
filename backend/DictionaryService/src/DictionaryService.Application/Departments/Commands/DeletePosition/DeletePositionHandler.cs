@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+using CSharpFunctionalExtensions;
 using DictionaryService.Application.Positions;
 using DictionaryService.Domain.DepartmentPositions;
 using Shared.Core.Abstractions;

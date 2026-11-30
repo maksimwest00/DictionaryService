@@ -1,4 +1,4 @@
-﻿using DictionaryService.Application.Locations.Commands.CreateLocation;
+using DictionaryService.Application.Locations.Commands.CreateLocation;
 using DictionaryService.Domain.Locations;
 using FluentValidation;
 using Shared.Core.Validation;

@@ -1,4 +1,4 @@
-﻿namespace DictionaryService.Contracts.Locations.UpdateLocation;
+namespace DictionaryService.Contracts.Locations.UpdateLocation;
 
 public record UpdateLocationRequest
 {

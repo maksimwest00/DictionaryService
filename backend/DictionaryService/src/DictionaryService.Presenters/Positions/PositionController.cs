@@ -91,22 +91,16 @@ public class PositionController : ControllerBase
 
     [HttpGet]
     public async Task<IActionResult> GetPositionsAsync(
-        [FromQuery] string? cursor,
-        [FromQuery] int pageSize,
-        [FromQuery] Guid? departmentId,
+        [FromQuery] GetPositionsQuery query,
         [FromServices] ILogger<PositionController> logger,
-        [FromServices] IQueryHandler<CursorResult<PositionListItemResponse>, GetPositionsQuery> handler,
+        [FromServices] IQueryHandler<PagedResult<PositionListItemResponse>, GetPositionsQuery> handler,
         CancellationToken cancellationToken)
     {
-        var query = new GetPositionsQuery(cursor, pageSize, departmentId);
-
         var result = await handler.HandleAsync(query, cancellationToken);
 
         if (result.IsSuccess)
         {
-            logger.LogInformation(
-                "Должности успешно получены. Cursor: {Cursor}, PageSize: {PageSize}, DepartmentId: {DepartmentId}",
-                cursor, pageSize, departmentId);
+            logger.LogInformation("Должности успешно получены");
         }
         else
         {

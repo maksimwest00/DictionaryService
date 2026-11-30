@@ -1,4 +1,4 @@
-﻿using DictionaryService.Domain.Positions;
+using DictionaryService.Domain.Positions;
 using FluentValidation;
 using Shared.Core.Validation;
 

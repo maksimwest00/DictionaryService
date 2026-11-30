@@ -1,4 +1,4 @@
-﻿namespace DictionaryService.Contracts.Locations.CreateLocation;
+namespace DictionaryService.Contracts.Locations.CreateLocation;
 
 public record CreateLocationRequest(
     string Name,

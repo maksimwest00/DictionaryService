@@ -1,4 +1,4 @@
-﻿using DictionaryService.Application.Locations.Commands.CreateLocation;
+using DictionaryService.Application.Locations.Commands.CreateLocation;
 using DictionaryService.Application.Locations.Commands.DeleteLocation;
 using DictionaryService.Application.Locations.Commands.UpdateLocation;
 using DictionaryService.Application.Locations.Queries.GetLocationById;

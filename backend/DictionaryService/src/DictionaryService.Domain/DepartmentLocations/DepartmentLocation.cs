@@ -1,4 +1,4 @@
-﻿namespace DictionaryService.Domain.DepartmentLocations;
+namespace DictionaryService.Domain.DepartmentLocations;
 
 public sealed class DepartmentLocation
 {

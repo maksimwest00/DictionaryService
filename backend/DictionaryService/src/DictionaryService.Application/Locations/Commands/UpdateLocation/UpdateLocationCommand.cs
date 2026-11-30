@@ -1,4 +1,4 @@
-﻿using DictionaryService.Contracts.Locations.UpdateLocation;
+using DictionaryService.Contracts.Locations.UpdateLocation;
 using Shared.Core.Abstractions;
 
 namespace DictionaryService.Application.Locations.Commands.UpdateLocation;

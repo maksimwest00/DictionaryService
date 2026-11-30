@@ -20,7 +20,7 @@ public class RenamePositionTests : DictionaryBaseTests
     {
         // Arrange
         Guid positionId = await CreatePosition();
-        string newName = $"Новое имя_{Guid.NewGuid()}";
+        string newName = $"РќРѕРІРѕРµ РёРјСЏ_{Guid.NewGuid()}";
         CancellationToken cancellationToken = CancellationToken.None;
 
         // Act
@@ -54,7 +54,7 @@ public class RenamePositionTests : DictionaryBaseTests
         // Act
         using var client = this.CreateClient();
 
-        RenamePositionRequest request = new("Новое имя");
+        RenamePositionRequest request = new("РќРѕРІРѕРµ РёРјСЏ");
 
         using var response = await client.PatchAsJsonAsync(
             $"/api/positions/{nonExistentPositionId}",
@@ -76,7 +76,7 @@ public class RenamePositionTests : DictionaryBaseTests
 
         var invalidGuid = Guid.Empty;
 
-        RenamePositionRequest request = new("Новое имя");
+        RenamePositionRequest request = new("РќРѕРІРѕРµ РёРјСЏ");
 
         using var response = await client.PatchAsJsonAsync(
             $"/api/positions/{invalidGuid}",
@@ -93,7 +93,7 @@ public class RenamePositionTests : DictionaryBaseTests
         // Arrange
         Guid positionId1 = await CreatePosition();
         Guid positionId2 = await CreatePosition();
-        string duplicateName = $"Дубликат_{Guid.NewGuid()}";
+        string duplicateName = $"Р”СѓР±Р»РёРєР°С‚_{Guid.NewGuid()}";
 
         // First rename position1 to the duplicate name
         using var client = this.CreateClient();

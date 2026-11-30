@@ -1,4 +1,4 @@
-﻿namespace DictionaryService.Domain;
+namespace DictionaryService.Domain;
 
 public readonly struct LengthConstants
 {

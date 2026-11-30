@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using System.Net.Http.Json;
 using DictionaryService.Contracts.Locations.GetTop;
 using DictionaryService.IntegrationTests.Infrastructure;
@@ -17,10 +17,10 @@ public class GetTopTests : DictionaryBaseTests
     public async Task GetTop_Should_Return_Top_Locations()
     {
         // Arrange
-        Guid locationId1 = await CreateLocationDb("�������1");
-        Guid locationId2 = await CreateLocationDb("�������2");
-        await CreateDepartmentApi(locationId1, "�������������1", "pppa");
-        await CreateDepartmentApi(locationId2, "�������������2", "pppb");
+        Guid locationId1 = await CreateLocationDb("Локация1");
+        Guid locationId2 = await CreateLocationDb("Локация2");
+        await CreateDepartmentApi(locationId1, "Подразделение1", "pppa");
+        await CreateDepartmentApi(locationId2, "Подразделение2", "pppb");
         CancellationToken cancellationToken = CancellationToken.None;
 
         // Act
@@ -50,8 +50,8 @@ public class GetTopTests : DictionaryBaseTests
     public async Task GetTop_With_No_Departments_Should_Return_Empty_List()
     {
         // Arrange
-        await CreateLocationDb("�������1");
-        await CreateLocationDb("�������2");
+        await CreateLocationDb("Локация1");
+        await CreateLocationDb("Локация2");
         CancellationToken cancellationToken = CancellationToken.None;
 
         // Act
@@ -79,8 +79,8 @@ public class GetTopTests : DictionaryBaseTests
         char c = 'a';
         for (int i = 0; i < 7; i++)
         {
-            Guid locationId = await CreateLocationDb($"�������{i}");
-            await CreateDepartmentApi(locationId, $"�������������{i}", $"ppp{c}");
+            Guid locationId = await CreateLocationDb($"Локация{i}");
+            await CreateDepartmentApi(locationId, $"Подразделение{i}", $"ppp{c}");
             c++;
         }
         CancellationToken cancellationToken = CancellationToken.None;
@@ -107,18 +107,18 @@ public class GetTopTests : DictionaryBaseTests
     public async Task GetTop_Should_Order_By_DepartmentCount_Desc()
     {
         // Arrange
-        Guid locationId1 = await CreateLocationDb("�������1");
-        Guid locationId2 = await CreateLocationDb("�������2");
-        Guid locationId3 = await CreateLocationDb("�������3");
+        Guid locationId1 = await CreateLocationDb("Локация1");
+        Guid locationId2 = await CreateLocationDb("Локация2");
+        Guid locationId3 = await CreateLocationDb("Локация3");
         
-        await CreateDepartmentApi(locationId1, "�������������1", "pppa");
-        await CreateDepartmentApi(locationId1, "�������������2", "pppb");
-        await CreateDepartmentApi(locationId1, "�������������3", "pppc");
+        await CreateDepartmentApi(locationId1, "Подразделение1", "pppa");
+        await CreateDepartmentApi(locationId1, "Подразделение2", "pppb");
+        await CreateDepartmentApi(locationId1, "Подразделение3", "pppc");
         
-        await CreateDepartmentApi(locationId2, "�������������4", "pppd");
-        await CreateDepartmentApi(locationId2, "�������������5", "pppe");
+        await CreateDepartmentApi(locationId2, "Подразделение4", "pppd");
+        await CreateDepartmentApi(locationId2, "Подразделение5", "pppe");
         
-        await CreateDepartmentApi(locationId3, "�������������6", "pppf");
+        await CreateDepartmentApi(locationId3, "Подразделение6", "pppf");
         
         CancellationToken cancellationToken = CancellationToken.None;
 

@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using System.Net.Http.Json;
 using DictionaryService.Contracts.Locations.CreateLocation;
 using DictionaryService.IntegrationTests.Infrastructure;
@@ -24,8 +24,8 @@ public class CreateLocationTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateLocationRequest request = new(
-            "�������",
-            new AddressDto("�����", "�����", "���", "����� ��������"),
+            "Локация",
+            new AddressDto("Россия", "город", "улица", "улица Пушкина"),
             "TimeZone");
 
         using var response = await client.PostAsJsonAsync(
@@ -59,7 +59,7 @@ public class CreateLocationTests : DictionaryBaseTests
 
         CreateLocationRequest request = new(
             "",
-            new AddressDto("�����", "�����", "���", "����� ��������"),
+            new AddressDto("Россия", "город", "улица", "улица Пушкина"),
             "TimeZone");
 
         using var response = await client.PostAsJsonAsync(
@@ -82,7 +82,7 @@ public class CreateLocationTests : DictionaryBaseTests
 
         CreateLocationRequest request = new(
             "ab",
-            new AddressDto("�����", "�����", "���", "����� ��������"),
+            new AddressDto("Россия", "город", "улица", "улица Пушкина"),
             "TimeZone");
 
         using var response = await client.PostAsJsonAsync(
@@ -105,7 +105,7 @@ public class CreateLocationTests : DictionaryBaseTests
 
         CreateLocationRequest request = new(
             new string('a', 121),
-            new AddressDto("�����", "�����", "���", "����� ��������"),
+            new AddressDto("Россия", "город", "улица", "улица Пушкина"),
             "TimeZone");
 
         using var response = await client.PostAsJsonAsync(
@@ -127,8 +127,8 @@ public class CreateLocationTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateLocationRequest request = new(
-            "�������",
-            new AddressDto("", "�����", "���", "����� ��������"),
+            "Локация",
+            new AddressDto("", "город", "улица", "улица Пушкина"),
             "TimeZone");
 
         using var response = await client.PostAsJsonAsync(
@@ -150,8 +150,8 @@ public class CreateLocationTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateLocationRequest request = new(
-            "�������",
-            new AddressDto("�����", "", "���", "����� ��������"),
+            "Локация",
+            new AddressDto("Россия", "", "улица", "улица Пушкина"),
             "TimeZone");
 
         using var response = await client.PostAsJsonAsync(
@@ -173,8 +173,8 @@ public class CreateLocationTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateLocationRequest request = new(
-            "�������",
-            new AddressDto("�����", "�����", "", "����� ��������"),
+            "Локация",
+            new AddressDto("Россия", "город", "", "улица Пушкина"),
             "TimeZone");
 
         using var response = await client.PostAsJsonAsync(
@@ -196,8 +196,8 @@ public class CreateLocationTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateLocationRequest request = new(
-            "�������",
-            new AddressDto("�����", "�����", "���", ""),
+            "Локация",
+            new AddressDto("Россия", "город", "улица", ""),
             "TimeZone");
 
         using var response = await client.PostAsJsonAsync(
@@ -219,8 +219,8 @@ public class CreateLocationTests : DictionaryBaseTests
         using var client = this.CreateClient();
 
         CreateLocationRequest request = new(
-            "�������",
-            new AddressDto("�����", "�����", "���", "����� ��������"),
+            "Локация",
+            new AddressDto("Россия", "город", "улица", "улица Пушкина"),
             "");
 
         using var response = await client.PostAsJsonAsync(

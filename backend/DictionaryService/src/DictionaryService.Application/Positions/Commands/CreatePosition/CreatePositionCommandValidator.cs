@@ -1,6 +1,8 @@
-﻿using DictionaryService.Domain.Positions;
+using System.Text.Json;
+using DictionaryService.Domain.Positions;
 using FluentValidation;
 using Shared.Core.Validation;
+using Shared.Kernel;
 
 namespace DictionaryService.Application.Positions.Commands.CreatePosition;
 
@@ -15,8 +17,8 @@ public class CreatePositionCommandValidator : AbstractValidator<CreatePositionCo
             .MustBeValueObject(Description.Create);
 
         RuleFor(x => x.Request.DepartmentIds)
-            .NotEmpty().WithMessage("DepartmentIds �� ����� ���� ������ ��������")
-            .Must(HaveNoDuplicates).WithMessage("DepartmentIds �� ������ ��������� ����������");
+            .NotEmpty().WithMessage(CreateValidationErrorMessage("departmentIds.empty", ["DepartmentIds cannot be empty"], "DepartmentIds"))
+            .Must(HaveNoDuplicates).WithMessage(CreateValidationErrorMessage("departmentIds.duplicates", ["DepartmentIds must not contain duplicates"], "DepartmentIds"));
     }
 
     private bool HaveNoDuplicates(Guid[] locationIds)
@@ -27,5 +29,11 @@ public class CreatePositionCommandValidator : AbstractValidator<CreatePositionCo
         }
 
         return locationIds.Length == locationIds.Distinct().Count();
+    }
+
+    private static string CreateValidationErrorMessage(string code, string[] messages, string? invalidField = null)
+    {
+        var error = Error.Validation(code, messages, invalidField);
+        return JsonSerializer.Serialize(error);
     }
 }

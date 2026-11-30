@@ -1,6 +1,8 @@
-﻿using DictionaryService.Domain.Departments;
+using System.Text.Json;
+using DictionaryService.Domain.Departments;
 using FluentValidation;
 using Shared.Core.Validation;
+using Shared.Kernel;
 
 namespace DictionaryService.Application.Departments.Commands.CreateDepartment;
 
@@ -15,8 +17,8 @@ public class CreateDepartmentCommandValidator : AbstractValidator<CreateDepartme
             .MustBeValueObject(Identifier.Create);
 
         RuleFor(x => x.Request.LocationIds)
-            .NotEmpty().WithMessage("LocationIds не может быть пустым массивом")
-            .Must(HaveNoDuplicates).WithMessage("LocationIds не должен содержать дубликатов");
+            .NotEmpty().WithMessage(CreateValidationErrorMessage("locationIds.empty", ["LocationIds не может быть пустым массивом"], "LocationIds"))
+            .Must(HaveNoDuplicates).WithMessage(CreateValidationErrorMessage("locationIds.duplicates", ["LocationIds не должен содержать дубликатов"], "LocationIds"));
     }
 
     private bool HaveNoDuplicates(Guid[] locationIds)
@@ -27,5 +29,11 @@ public class CreateDepartmentCommandValidator : AbstractValidator<CreateDepartme
         }
 
         return locationIds.Length == locationIds.Distinct().Count();
+    }
+
+    private static string CreateValidationErrorMessage(string code, string[] messages, string? invalidField = null)
+    {
+        var error = Error.Validation(code, messages, invalidField);
+        return JsonSerializer.Serialize(error);
     }
 }

@@ -1,5 +1,6 @@
 import { DeleteLocation } from "@/features/delete-location";
 import { LocationListItemResponse } from "../schemas";
+import { UpdateLocationDialog } from "@/features/update-location";
 
 export const LocationCard = ({
   location,
@@ -26,6 +27,7 @@ export const LocationCard = ({
           </span>
         </div>
         <DeleteLocation id={location.id} />
+        <UpdateLocationDialog location={location} />
       </article>
     </>
   );

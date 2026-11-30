@@ -13,20 +13,10 @@ export const locationListItemResponseSchema = z.object({
   createdAt: z.string(),
   departmentCount: z.number(),
   address: addressDtoSchema,
+  timeZone: z.string(),
 });
 
 export const createLocationRequestSchema = z.object({
-  name: z.string().min(3).max(120),
-  address: z.object({
-    city: z.string().min(1),
-    street: z.string().min(1),
-    building: z.string().min(1),
-    roomNumber: z.string(),
-  }),
-  timezone: z.string().min(1),
-});
-
-export const updateLocationRequestSchema = z.object({
   name: z.string().min(3).max(120),
   address: z.object({
     city: z.string().min(1),
@@ -47,7 +37,6 @@ export const createLocationFormSchema = createLocationRequestSchema.extend({
     city: z.string().trim().min(1, "Укажите город"),
     street: z.string().trim().min(1, "Укажите улицу"),
     building: z.string().trim().min(1, "Укажите дом"),
-    roomNumber: z.string().trim().min(1, "Укажите помещение"),
   }),
   timezone: z.string().trim().min(1, "Укажите часовой пояс"),
 });
@@ -60,8 +49,4 @@ export type LocationListItemResponse = z.infer<
 
 export type CreateLocationRequest = z.infer<typeof createLocationRequestSchema>;
 
-export type UpdateLocationRequest = z.infer<typeof updateLocationRequestSchema>;
-
 export type CreateLocationFormValues = z.infer<typeof createLocationFormSchema>;
-
-export type UpdateLocationFormValues = z.infer<typeof createLocationFormSchema>;

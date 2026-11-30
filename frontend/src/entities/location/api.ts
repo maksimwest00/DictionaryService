@@ -1,5 +1,9 @@
 import { apiClient } from "@/shared/api/axios-instance";
-import { LocationListItemResponse, CreateLocationRequest } from "./schemas";
+import {
+  LocationListItemResponse,
+  CreateLocationRequest,
+  UpdateLocationRequest,
+} from "./schemas";
 import { PagedResult } from "@/shared/api/paged-result";
 
 export type GetLocationsByFiltersQuery = {
@@ -12,6 +16,10 @@ export type GetLocationsByFiltersQuery = {
 };
 
 export const locationsApi = {
+  createLocation: (request: CreateLocationRequest): Promise<string> => {
+    return apiClient.post<string>("/locations", request);
+  },
+
   getLocations: (
     request: GetLocationsByFiltersQuery,
   ): Promise<PagedResult<LocationListItemResponse>> => {
@@ -20,8 +28,11 @@ export const locationsApi = {
     });
   },
 
-  createLocation: (request: CreateLocationRequest): Promise<string> => {
-    return apiClient.post<string>("/locations", request);
+  updateLocation: (
+    id: string,
+    request: UpdateLocationRequest,
+  ): Promise<string> => {
+    return apiClient.patch<string>(`/locations/${id}`, request);
   },
 
   deleteLocation: (id: string): Promise<string> => {

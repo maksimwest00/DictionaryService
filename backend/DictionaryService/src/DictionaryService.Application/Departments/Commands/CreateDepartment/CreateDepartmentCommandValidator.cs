@@ -1,4 +1,4 @@
-using DictionaryService.Domain.Departments;
+﻿using DictionaryService.Domain.Departments;
 using FluentValidation;
 using Shared.Core.Validation;
 

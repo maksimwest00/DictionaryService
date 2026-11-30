@@ -1,4 +1,4 @@
-namespace DictionaryService.Contracts.Shared;
+﻿namespace DictionaryService.Contracts.Shared;
 
 public record PagedResult<T>
 {

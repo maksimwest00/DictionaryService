@@ -1,4 +1,4 @@
-namespace DictionaryService.Contracts.Positions;
+﻿namespace DictionaryService.Contracts.Positions;
 
 public record PositionListItemResponse
 {

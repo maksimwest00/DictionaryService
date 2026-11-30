@@ -1,4 +1,4 @@
-namespace DictionaryService.Contracts.Locations.GetLocationById;
+﻿namespace DictionaryService.Contracts.Locations.GetLocationById;
 
 public record GetLocationByIdResponse
 {

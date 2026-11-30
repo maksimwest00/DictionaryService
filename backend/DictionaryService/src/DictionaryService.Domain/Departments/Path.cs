@@ -1,4 +1,4 @@
-namespace DictionaryService.Domain.Departments;
+﻿namespace DictionaryService.Domain.Departments;
 
 public record Path
 {

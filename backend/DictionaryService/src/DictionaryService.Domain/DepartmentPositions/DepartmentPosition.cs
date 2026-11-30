@@ -1,4 +1,4 @@
-namespace DictionaryService.Domain.DepartmentPositions;
+﻿namespace DictionaryService.Domain.DepartmentPositions;
 
 public class DepartmentPosition
 {

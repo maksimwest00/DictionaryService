@@ -1,4 +1,4 @@
-using CSharpFunctionalExtensions;
+﻿using CSharpFunctionalExtensions;
 using Dapper;
 using DictionaryService.Application.Departments;
 using DictionaryService.Contracts.Departments.TransferDepartment;
@@ -212,7 +212,7 @@ public class DepartmentRepository : IDepartmentRepository
 
         var cond = await connection.ExecuteScalarAsync<int>(
             """
-                -- получаем путь движущегося департамента
+                -- получаем путь двигаемого департамента
                 WITH parent AS (
                     SELECT path
                     FROM departments

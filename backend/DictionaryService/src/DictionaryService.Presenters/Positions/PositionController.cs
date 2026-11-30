@@ -1,4 +1,4 @@
-using DictionaryService.Application.Positions.Commands.CreatePosition;
+﻿using DictionaryService.Application.Positions.Commands.CreatePosition;
 using DictionaryService.Application.Positions.Commands.DeletePosition;
 using DictionaryService.Application.Positions.Commands.RenamePosition;
 using DictionaryService.Application.Positions.Queries.GetPositions;
@@ -100,7 +100,9 @@ public class PositionController : ControllerBase
 
         if (result.IsSuccess)
         {
-            logger.LogInformation("Должности успешно получены");
+            logger.LogInformation(
+                "Должности успешно получены. Page: {Page}, PageSize: {PageSize}, DepartmentId: {DepartmentId}",
+                query.Page, query.PageSize, query.DepartmentId);
         }
         else
         {

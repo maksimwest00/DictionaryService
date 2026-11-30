@@ -1,4 +1,4 @@
-namespace DictionaryService.Contracts.Departments;
+﻿namespace DictionaryService.Contracts.Departments;
 
 public record UpdateDepartmentLocationsRequest(
     Guid[] LocationIds

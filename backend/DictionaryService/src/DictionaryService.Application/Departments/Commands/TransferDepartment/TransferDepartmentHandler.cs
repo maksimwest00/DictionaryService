@@ -1,4 +1,4 @@
-using CSharpFunctionalExtensions;
+﻿using CSharpFunctionalExtensions;
 using DictionaryService.Contracts.Departments.TransferDepartment;
 using DictionaryService.Domain.Departments;
 using FluentValidation;

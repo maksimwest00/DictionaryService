@@ -1,4 +1,4 @@
-namespace DictionaryService.Contracts.Locations.GetLocationsByFilters;
+﻿namespace DictionaryService.Contracts.Locations.GetLocationsByFilters;
 
 public record LocationListItemResponse
 {
@@ -11,8 +11,6 @@ public record LocationListItemResponse
     public int DepartmentCount { get; init; }
 
     public AddressDto Address { get; init; } = null!;
-
-    public string TimeZone { get; init; } = null!;
 }
 
 public record AddressDto(

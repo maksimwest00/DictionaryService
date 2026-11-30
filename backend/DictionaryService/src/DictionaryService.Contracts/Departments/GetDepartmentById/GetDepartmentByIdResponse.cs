@@ -1,4 +1,4 @@
-namespace DictionaryService.Contracts.Departments.GetDepartmentById;
+﻿namespace DictionaryService.Contracts.Departments.GetDepartmentById;
 
 public record GetDepartmentByIdResponse
 {
